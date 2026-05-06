@@ -1,0 +1,319 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.labelPlain {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.exprList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.exprListRow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.lineGutter {
+  flex: 0 0 1.5rem;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-top: 0.55rem;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.exprListRow .exprBar {
+  flex: 1;
+  min-width: 0;
+}
+
+.exprRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .exprRow {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .exprInputWrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .keypad {
+    flex: 0 0 auto;
+    max-width: 320px;
+  }
+}
+
+.exprInputWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.exprBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  min-height: 2.65rem;
+}
+
+.exprInput {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 1rem;
+  outline: none;
+}
+
+.exprEquals {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 1rem;
+}
+
+.exprResult {
+  flex-shrink: 0;
+  max-width: min(42%, 14rem);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 1rem;
+  color: #9bdcff;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exprResult:empty::before {
+  content: "\00a0";
+}
+
+.input {
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 1rem;
+}
+
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.keypadSectionLabel {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.keypadSectionLabel:first-child {
+  margin-top: 0;
+}
+
+.keypadRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.keypadRowBottom {
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+}
+
+.keypadRowCalc {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.keyCalcWide {
+  min-height: 2.5rem;
+  font-size: 0.88rem;
+}
+
+.key {
+  min-height: 2.35rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #2a3444 0%, #1e2736 100%);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.key:hover:not(:disabled) {
+  border-color: rgba(79, 140, 255, 0.55);
+  background: linear-gradient(180deg, #354357 0%, #273449 100%);
+}
+
+.key:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.keyNum {
+  background: linear-gradient(180deg, #263654 0%, #1a2740 100%);
+  font-weight: 600;
+}
+
+.keyFn {
+  font-size: 0.85rem;
+}
+
+.keyVar {
+  color: #9bdcff;
+  font-weight: 600;
+}
+
+.keyWide {
+  font-size: 1rem;
+}
+
+.keyDanger {
+  background: linear-gradient(180deg, #4a3038 0%, #352228 100%);
+  border-color: rgba(240, 113, 120, 0.35);
+  color: #ffc9cd;
+}
+
+.keyDanger:hover:not(:disabled) {
+  border-color: var(--danger);
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.sliderRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sliderRow span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.range {
+  width: 100%;
+}
+
+.plotHost {
+  width: 100%;
+  min-height: 420px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #0a0e14;
+  overflow: hidden;
+}
+
+.plotInner {
+  width: 100%;
+  min-height: 420px;
+}
+
+/* function-plot defaults to nearly invisible axes on dark backgrounds (stroke black @ 10% opacity). */
+.plotInner :global(svg .axis path),
+.plotInner :global(svg .axis line) {
+  stroke: #b4c8e5 !important;
+  opacity: 0.95 !important;
+  shape-rendering: crispEdges;
+}
+
+.plotInner :global(svg .axis text) {
+  fill: #9eb6d6 !important;
+  font-size: 11px !important;
+}
+
+.plotInner :global(svg text.axis-label) {
+  fill: var(--text) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+}
+
+/* Horizontal axis (y = 0) and vertical axis (x = 0) helper lines */
+.plotInner :global(svg path.x.origin),
+.plotInner :global(svg path.y.origin) {
+  stroke: rgba(180, 200, 230, 0.45) !important;
+  opacity: 1 !important;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.92rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.hint kbd {
+  font-family: inherit;
+  font-size: 0.92em;
+  padding: 0.1em 0.45em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.22);
+}
